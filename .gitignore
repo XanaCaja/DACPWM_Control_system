@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+PWMSerialHost/data/
+PWMSerialHost/release/
+PWMSerialHost/union_build/
+*_self_check.json
+HAL_PWMDAC/MDK-ARM/HAL_test1/
+*.uvguix.*
+*.uvoptx
+*.lst
+*.lib
+HAL_PWMDAC/*.json
+*.zip

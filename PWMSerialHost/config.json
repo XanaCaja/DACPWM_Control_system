@@ -1,0 +1,40 @@
+{
+  "serial": {"baudrate": 921600, "bytesize": 8, "parity": "N", "stopbits": 1, "flowcontrol": "None"},
+  "dac_limits": {"min": 400, "max": 1250},
+  "display": {"ib_refresh_ms": 200},
+  "protocol": {
+    "byte_order": "<", "tail_hex": "0000807f", "state_field": "state",
+    "channels": [
+      {"key": "Ib_meas", "name": "Ib_meas", "unit": "mA", "min": 0, "max": 3.3},
+      {"key": "duty", "name": "执行占空比", "unit": "%", "min": 0, "max": 100},
+      {"key": "high", "name": "高电平DAC", "unit": "码"},
+      {"key": "low", "name": "低电平DAC", "unit": "码"},
+      {"key": "pwmFreq", "name": "请求PWM频率", "unit": "Hz", "min": 10, "max": 1000},
+      {"key": "dacx", "name": "直流维持DAC", "unit": "码"},
+      {"key": "state", "name": "设备状态", "unit": "", "min": 0, "max": 4},
+      {"key": "Kp", "name": "Kp", "unit": "", "min": 0, "max": 1000},
+      {"key": "Ki", "name": "Ki", "unit": "", "min": 0, "max": 1000},
+      {"key": "Ib_ref", "name": "Ib_set", "unit": "mA", "min": 0, "max": 3.3},
+      {"key": "Ib_raw", "name": "Ib_raw", "unit": "mA", "min": 0, "max": 3.3},
+      {"key": "Kd", "name": "Kd", "unit": "", "min": 0, "max": 1000},
+      {"key": "tau_f_ms", "name": "微分滤波 τf", "unit": "ms", "min": 1, "max": 1000}
+    ]
+  },
+  "states": {"0": "空闲", "1": "点火中", "2": "就绪", "3": "开环运行", "4": "闭环运行"},
+  "controls": {
+    "shutdown": {"command": 0},
+    "ignition": {"command": 2, "labels": ["发送点火请求", "清除点火请求"]},
+    "mode": {"command": 7, "labels": ["请求开环", "请求闭环"]},
+    "run": {"command": 1, "labels": ["启动运行", "停止运行"]}
+  },
+  "parameters": [
+    {"name": "PWM频率", "command": 9, "fields": [{"key": "pwmFreq", "name": "频率 / Hz", "min": 10, "max": 1000, "decimals": 0, "step": 1, "default": 10}]},
+    {"name": "高低电平DAC", "command": 3, "constraint": "descending", "fields": [{"key": "high", "name": "高DAC", "decimals": 0, "step": 1, "default": 925}, {"key": "low", "name": "低DAC", "decimals": 0, "step": 1, "default": 800}]},
+    {"name": "PID参数", "command": 4, "fields": [{"key": "Kp", "name": "Kp", "min": 0, "max": 1000, "decimals": 6, "step": 0.000001, "default": 0}, {"key": "Ki", "name": "Ki", "min": 0, "max": 1000, "decimals": 6, "step": 0.000001, "default": 0}, {"key": "Kd", "name": "Kd", "min": 0, "max": 1000, "decimals": 6, "step": 0.000001, "default": 0}, {"key": "tau_f_ms", "name": "τf / ms", "min": 1, "max": 1000, "decimals": 3, "step": 0.001, "default": 50}]},
+    {"name": "占空比", "command": 5, "fields": [{"key": "duty", "name": "占空比 / %", "min": 0, "max": 100, "decimals": 0, "step": 1, "default": 50}]},
+    {"name": "直流DAC", "command": 6, "fields": [{"key": "dacx", "name": "DAC码", "decimals": 0, "step": 1, "default": 875}]},
+    {"name": "Ib_set", "command": 8, "fields": [{"key": "Ib_ref", "name": "Ib_set / mA", "min": 0, "max": 3.3, "decimals": 6, "step": 0.000001, "default": 0}]}
+  ],
+  "plot": {"fields": ["Ib_raw", "Ib_meas", "Ib_ref", "duty"], "colors": ["#079670", "#1677ff", "#e89019", "#8055bb"], "window_seconds": 10, "refresh_ms": 40},
+  "timeout_seconds": 2
+}
